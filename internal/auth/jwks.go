@@ -69,7 +69,7 @@ func (j jwksAuth) Identify(r *http.Request) Identity {
 	id.Groups = extractGroups(claims[j.groupsClaim])
 	if id.TenantID == "" {
 		id.TenantID = tenantFromRegistryMetadata(
-			claims["urn:zitadel:iam:user:metadata"], claims[j.groupsClaim],
+			claims["registry_metadata"], claims[j.groupsClaim],
 		)
 	}
 	if id.TenantID == "" {
@@ -139,7 +139,7 @@ func tenantFromRegistryMetadata(metadataValue, roleValue interface{}) string {
 }
 
 func registryRestrictions(claims jwt.MapClaims) ([]string, []string) {
-	metadata, ok := claims["urn:zitadel:iam:user:metadata"].(map[string]interface{})
+	metadata, ok := claims["registry_metadata"].(map[string]interface{})
 	if !ok {
 		return nil, nil
 	}
@@ -181,7 +181,7 @@ func decodeMetadataValue(value interface{}) ([]byte, bool) {
 }
 
 func tenantFromClaims(claims jwt.MapClaims, configured string) string {
-	for _, claim := range []string{strings.TrimSpace(configured), "tenant", "tid", "urn:zitadel:iam:org:id"} {
+	for _, claim := range []string{strings.TrimSpace(configured), "tenant", "tid", "custom:tenant"} {
 		if claim == "" {
 			continue
 		}

@@ -290,7 +290,7 @@ export default function MCPGatewayServer() {
               <ShieldCheck className="h-4 w-4 text-[var(--ok)]" /> Security boundary
             </div>
             <p className="mt-3 text-[12px] leading-5 text-[var(--ink-soft)]">
-              Every request requires a Zitadel access token with the correct
+              Every request requires a Cognito access token with the correct
               issuer, audience, and the per-server scope{" "}
               <code>{scope}</code>. Upstream credentials are brokered by the
               gateway from the credential vault and are never handed to the

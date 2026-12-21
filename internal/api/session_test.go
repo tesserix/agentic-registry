@@ -27,7 +27,7 @@ func TestSessionReportsOnlyAllowlistedRoleHolderAsAdmin(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			req := httptest.NewRequest(http.MethodGet, "/v0/session", nil)
-			req.Header.Set("X-Forwarded-User", "zitadel-user")
+			req.Header.Set("X-Forwarded-User", "google-user")
 			req.Header.Set("X-Forwarded-Email", tc.email)
 			req.Header.Set("X-Forwarded-Groups", "agentregistry.admin")
 			rec := httptest.NewRecorder()

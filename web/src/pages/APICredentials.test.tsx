@@ -29,7 +29,7 @@ describe("API credentials settings", () => {
     expect(html).toContain("AGENTIC_CLIENT_ID");
     expect(html).toContain("AGENTIC_CLIENT_SECRET");
     expect(html).toContain("AGENTIC_TOKEN_URL");
-    expect(html).toContain("AGENTIC_AUDIENCE");
+    expect(html).toContain("AGENTIC_SCOPES");
     expect(html).toContain("GitHub Actions secrets");
   });
 });

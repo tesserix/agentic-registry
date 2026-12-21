@@ -14,7 +14,7 @@ export const MCP_CLIENTS = [
 ] as const satisfies readonly { id: McpClient; label: string }[];
 
 export const MCP_GATEWAY_ORIGIN = "https://mcp.tesserix.app";
-export const AGENTGATEWAY_PROJECT_ID = "387190457387450503";
+export const COGNITO_ISSUER = "https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_aOLumCLlG";
 
 export interface McpGatewayUserInfo {
   user: string;
@@ -198,6 +198,6 @@ export function installConfig(
 export function tokenRequestCommand(): string {
   return `curl --fail-with-body --user "\${TESSERIX_MCP_CLIENT_ID}:\${TESSERIX_MCP_CLIENT_SECRET}" \\
   --data-urlencode "grant_type=client_credentials" \\
-  --data-urlencode "scope=openid urn:zitadel:iam:org:project:id:${AGENTGATEWAY_PROJECT_ID}:aud urn:zitadel:iam:org:projects:roles" \\
-  https://auth.tesserix.app/oauth/v2/token`;
+  --data-urlencode "scope=\${TESSERIX_MCP_SCOPE:?Set the assigned MCP scope}" \\
+  https://tesserix-platform-agents.auth.ap-south-1.amazoncognito.com/oauth2/token`;
 }
