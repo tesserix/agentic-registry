@@ -46,12 +46,12 @@ func TestLoadParsesHumanAdminPolicy(t *testing.T) {
 	}
 }
 
-func TestLoadConfiguresZitadelTenantClaimAndIdentityPlane(t *testing.T) {
-	t.Setenv("AUTH_TENANT_CLAIM", "urn:zitadel:iam:org:id")
+func TestLoadConfiguresCognitoTenantClaimAndIdentityPlane(t *testing.T) {
+	t.Setenv("AUTH_TENANT_CLAIM", "custom:tenant")
 	t.Setenv("IDENTITY_CONTROL_PLANE_URL", "https://onboard.tesserix.app")
 
 	cfg := Load()
-	if cfg.TenantClaim != "urn:zitadel:iam:org:id" {
+	if cfg.TenantClaim != "custom:tenant" {
 		t.Fatalf("unexpected tenant claim: %q", cfg.TenantClaim)
 	}
 	if cfg.IdentityControlPlaneURL != "https://onboard.tesserix.app" {

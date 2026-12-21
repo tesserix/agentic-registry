@@ -254,14 +254,7 @@ func resolveAccessToken(c config) (string, error) {
 		}
 		scopes := strings.TrimSpace(os.Getenv("AGENTIC_SCOPES"))
 		if scopes == "" {
-			scopes = "openid urn:zitadel:iam:org:projects:roles urn:zitadel:iam:user:metadata registry:read registry:publish"
-			audience := strings.TrimSpace(os.Getenv("AGENTIC_AUDIENCE"))
-			if audience == "" {
-				audience = c.Audience
-			}
-			if audience != "" {
-				scopes += " urn:zitadel:iam:org:project:id:" + audience + ":aud"
-			}
+			return "", errors.New("AGENTIC_SCOPES must name the assigned registry scope")
 		}
 		return cachedClientCredentialsToken(clientID, clientSecret, tokenURL, scopes)
 	}

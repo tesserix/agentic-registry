@@ -4,7 +4,7 @@
 # CHART-11: pin the tesserix base images by digest. The :latest tags are
 # mutable, so an unpinned build is not reproducible; publish immutable
 # date/sha tags upstream and bump these digests deliberately.
-FROM ghcr.io/tesserix/base-node-builder-22:latest@sha256:01f0f500dd740687f54742274be708823652ed03e986f6b1fd91a56fae6afad4 AS web
+FROM ghcr.io/tesserix/base-node-builder-22:latest@sha256:1b42470d43ca6590d61fd72fbce24c404dddc7ab519794bcd5960105bf03f793 AS web
 USER 0:0
 # CI=true lets pnpm reconcile/purge node_modules non-interactively (no TTY in
 # the build), e.g. when the lockfile changed since a cached install layer.
@@ -18,7 +18,7 @@ RUN pnpm build
 
 # ---- build the Go server (static binary) -----------------------------------
 # CHART-11: pin by digest (see note above).
-FROM ghcr.io/tesserix/base-go-builder:latest@sha256:f60d710e75afce7cffbcb63e1bbbf5dd7236d16bfff882ba050fb1f7ded3ed21 AS build
+FROM ghcr.io/tesserix/base-go-builder:latest@sha256:5f549d5deab5a6e767c8e71230a8b5ddee522dbdf001e234b94bbac0830afc1a AS build
 USER 0:0
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -54,7 +54,7 @@ RUN addgroup -g 1000 aregistry \
 
 # ---- final: distroless static ----------------------------------------------
 # CHART-11: pin by digest (see note above).
-FROM ghcr.io/tesserix/base-distroless-static:latest@sha256:98b997f450dc0c45cc6fbf4b717ae399c03b3312873d515e3e0438fc1f5d628b
+FROM ghcr.io/tesserix/base-distroless-static:latest@sha256:e6cae6177584cab51c2ea2bde8c046a46911ee50847dd818ab183412c8abe942
 WORKDIR /app
 COPY --from=build /etc/passwd /etc/group /etc/
 COPY --from=build --chown=aregistry:aregistry /out/agentic-registry /app/agentic-registry

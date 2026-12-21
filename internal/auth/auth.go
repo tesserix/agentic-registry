@@ -36,8 +36,8 @@ type Identity struct {
 	TenantID          string
 	Groups            []string
 	Scopes            []string // OAuth 2.1 scopes, e.g. registry:read registry:write
-	AllowedNamespaces []string // signed Zitadel metadata restriction for publisher credentials
-	AllowedKinds      []string // signed Zitadel metadata restriction for publisher credentials
+	AllowedNamespaces []string // signed Cognito metadata restriction for publisher credentials
+	AllowedKinds      []string // signed Cognito metadata restriction for publisher credentials
 	Authenticated     bool
 }
 

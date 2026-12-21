@@ -7,15 +7,14 @@ const READ = "registry:read";
 const PUBLISH = "registry:publish";
 const DELETE = "registry:delete";
 const ARTIFACT_KINDS = ["Agent", "MCPServer", "Tool", "Skill", "Prompt", "Workflow", "Blueprint", "Dataset", "EvalSuite"];
-const DEFAULT_TOKEN_URL = "https://auth.tesserix.app/oauth/v2/token";
-const DEFAULT_AUDIENCE = "386930054896026901";
+const DEFAULT_TOKEN_URL = "https://tesserix-platform-agents.auth.ap-south-1.amazoncognito.com/oauth2/token";
 
 function credentialEnvironment(clientID = "<client-id>", clientSecret = "<client-secret>") {
   return [
     `AGENTIC_CLIENT_ID=${clientID}`,
     `AGENTIC_CLIENT_SECRET=${clientSecret}`,
     `AGENTIC_TOKEN_URL=${DEFAULT_TOKEN_URL}`,
-    `AGENTIC_AUDIENCE=${DEFAULT_AUDIENCE}`,
+    `AGENTIC_SCOPES=<assigned-registry-scope>`,
   ].join("\n");
 }
 
@@ -124,7 +123,7 @@ export default function APICredentials() {
           <div className="label-eyebrow">Settings</div>
           <h1 className="mt-1 text-2xl font-bold text-[var(--ink-strong)]">API credentials</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-soft)]">
-            Short-lived, tenant-scoped OAuth clients for the Agentic Registry CLI and CI. Secrets are issued by Zitadel and shown only once.
+            Short-lived, tenant-scoped OAuth clients for the Agentic Registry CLI and CI. Store credentials securely when issued.
           </p>
         </div>
       </div>

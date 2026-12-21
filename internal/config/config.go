@@ -33,7 +33,7 @@ type Config struct {
 	AuthIssuer   string // expected "iss" claim
 	AuthAudience string // expected "aud" claim (optional)
 	GroupsClaim  string // JWT claim carrying group/role membership
-	TenantClaim  string // JWT claim carrying the Zitadel organization/tenant ID
+	TenantClaim  string // JWT claim carrying the Cognito organization/tenant ID
 	CLIClientID  string // public OAuth client used by agentic auth login
 	TrustedProxy bool   // trust X-Forwarded-* identity headers
 	// IdentityControlPlaneURL is the onboarding-service origin. Registry
@@ -111,8 +111,8 @@ func Load() Config {
 		AuthJWKSURL:  env("AUTH_JWKS_URL", ""),
 		AuthIssuer:   env("AUTH_ISSUER", ""),
 		AuthAudience: env("AUTH_AUDIENCE", ""),
-		GroupsClaim:  env("AUTH_GROUPS_CLAIM", "groups"),
-		TenantClaim:  env("AUTH_TENANT_CLAIM", "urn:zitadel:iam:org:id"),
+		GroupsClaim:  env("AUTH_GROUPS_CLAIM", "cognito:groups"),
+		TenantClaim:  env("AUTH_TENANT_CLAIM", "custom:tenant"),
 		CLIClientID:  strings.TrimSpace(env("AUTH_CLI_CLIENT_ID", "")),
 		TrustedProxy: env("AUTH_TRUSTED_PROXY", "false") == "true",
 		IdentityControlPlaneURL: strings.TrimRight(

@@ -59,7 +59,7 @@ export default function AgentGatewayShell({ children }: { children: React.ReactN
           <a className="nav-item" href="https://agentgateway.dev/docs" target="_blank" rel="noreferrer"><BookOpen className="h-[17px] w-[17px]" />AgentGateway docs</a>
         </nav>
         <div className="border-t p-3">
-          <div className="mb-2 flex items-center gap-2 rounded-xl border border-[var(--ok-soft-bd)] bg-[var(--ok-soft-bg)] px-3 py-2.5 text-[12px] text-[var(--ok-ink)]"><ShieldCheck className="h-4 w-4" />Zitadel protected<span className="ml-auto h-2 w-2 rounded-full bg-[var(--ok)]" /></div>
+          <div className="mb-2 flex items-center gap-2 rounded-xl border border-[var(--ok-soft-bd)] bg-[var(--ok-soft-bg)] px-3 py-2.5 text-[12px] text-[var(--ok-ink)]"><ShieldCheck className="h-4 w-4" />Cognito protected<span className="ml-auto h-2 w-2 rounded-full bg-[var(--ok)]" /></div>
           <button onClick={toggleTheme} className="btn-ghost w-full justify-start">{dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}{dark ? "Light" : "Dark"} mode</button>
         </div>
       </aside>
@@ -75,7 +75,7 @@ export default function AgentGatewayShell({ children }: { children: React.ReactN
             </summary>
             <div className="absolute right-0 z-30 mt-2 w-72 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-xl">
               <div className="truncate text-sm font-semibold text-[var(--ink-strong)]">{profile?.displayName || "Signed-in user"}</div>
-              <div className="mt-1 truncate text-[11px] text-[var(--ink-muted)]">{email || "Verified by Zitadel"}</div>
+              <div className="mt-1 truncate text-[11px] text-[var(--ink-muted)]">{email || "Verified by Cognito"}</div>
               <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--ok-soft-bd)] bg-[var(--ok-soft-bg)] px-3 py-2.5 text-[11px] text-[var(--ok-ink)]"><span>Platform role</span><strong>Administrator</strong></div>
               <a className="btn-ghost mt-3 w-full justify-start" href="/oauth2/sign_out?rd=%2F"><LogOut className="h-4 w-4" />Sign out</a>
             </div>

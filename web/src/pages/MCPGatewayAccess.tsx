@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
-import { AGENTGATEWAY_PROJECT_ID, tokenRequestCommand } from "../lib/mcpGateway";
+import { COGNITO_ISSUER, tokenRequestCommand } from "../lib/mcpGateway";
 
 export default function MCPGatewayAccess() {
   const [copied, setCopied] = useState(false);
@@ -28,7 +28,7 @@ export default function MCPGatewayAccess() {
         Connect agents without static gateway keys
       </h1>
       <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[var(--ink-soft)]">
-        Each external agent receives an isolated Zitadel OAuth client and
+        Each external agent receives an isolated Cognito OAuth client and
         exchanges its credential for a short-lived bearer token. Tokens are
         scoped, rate-limited by subject, and revocable without changing the
         gateway.
@@ -122,15 +122,15 @@ export default function MCPGatewayAccess() {
             <dl className="mt-4 space-y-4 text-[12px]">
               <div>
                 <dt className="text-[var(--ink-muted)]">Issuer</dt>
-                <dd className="mt-1 break-all font-mono text-[11px] text-[var(--ink-strong)]">https://auth.tesserix.app</dd>
+                <dd className="mt-1 break-all font-mono text-[11px] text-[var(--ink-strong)]">{COGNITO_ISSUER}</dd>
               </div>
               <div>
-                <dt className="text-[var(--ink-muted)]">Audience</dt>
-                <dd className="mt-1 break-all font-mono text-[11px] text-[var(--ink-strong)]">{AGENTGATEWAY_PROJECT_ID}</dd>
+                <dt className="text-[var(--ink-muted)]">Grant</dt>
+                <dd className="mt-1 break-all font-mono text-[11px] text-[var(--ink-strong)]">client_credentials</dd>
               </div>
               <div>
-                <dt className="text-[var(--ink-muted)]">MCP role</dt>
-                <dd className="mt-1 font-mono text-[11px] text-[var(--ink-strong)]">agentgateway.mcp</dd>
+                <dt className="text-[var(--ink-muted)]">MCP scope</dt>
+                <dd className="mt-1 font-mono text-[11px] text-[var(--ink-strong)]">Use the scope assigned to your MCP client</dd>
               </div>
             </dl>
           </section>
@@ -141,12 +141,8 @@ export default function MCPGatewayAccess() {
               Browser access
             </div>
             <p className="mt-3 text-[12px] leading-5 text-[var(--ink-soft)]">
-              This management UI is restricted to the approved Tesserix operators:
+              Sign in with an approved Google account through Amazon Cognito.
             </p>
-            <ul className="mt-3 space-y-2 font-mono text-[10.5px] text-[var(--ink-strong)]">
-              <li>samyak.rout@gmail.com</li>
-              <li>mahesh.sangawar@gmail.com</li>
-            </ul>
           </section>
 
           <section className="rounded-xl border border-[var(--warn-soft-bd)] bg-[var(--warn-soft-bg)] p-4 text-[12px] leading-5 text-[var(--warn-ink)]">
@@ -154,7 +150,7 @@ export default function MCPGatewayAccess() {
               <RefreshCw className="h-4 w-4" /> No homemade PATs
             </div>
             <p className="mt-2">
-              Client creation, role grants, rotation, and revocation remain in Zitadel and Secret Manager—the identity systems of record.
+              Manage clients in Cognito and store credentials in AWS Secrets Manager. Model invocation credentials cannot authorize MCP calls.
             </p>
           </section>
         </aside>

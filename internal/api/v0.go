@@ -102,13 +102,7 @@ func (s *Server) mountV0(r chi.Router) {
 }
 
 func (s *Server) v0AuthConfig(w http.ResponseWriter, _ *http.Request) {
-	scopes := []string{
-		"openid", "offline_access", "urn:zitadel:iam:org:projects:roles",
-		"urn:zitadel:iam:user:metadata", auth.ScopeRead, auth.ScopePublish,
-	}
-	if s.cfg.AuthAudience != "" {
-		scopes = append(scopes, "urn:zitadel:iam:org:project:id:"+s.cfg.AuthAudience+":aud")
-	}
+	scopes := []string{"openid", "email", "profile"}
 	writeJSON(w, http.StatusOK, map[string]interface{}{
 		"issuer":    s.cfg.AuthIssuer,
 		"client_id": s.cfg.CLIClientID,

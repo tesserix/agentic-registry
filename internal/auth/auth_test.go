@@ -13,12 +13,12 @@ import (
 	"github.com/tesserix/agentic-registry/pkg/api/v1alpha1"
 )
 
-func TestTenantClaimIsConfigurableForZitadel(t *testing.T) {
+func TestTenantClaimIsConfigurableForCognito(t *testing.T) {
 	claims := jwt.MapClaims{
-		"tenant":                 "legacy",
-		"urn:zitadel:iam:org:id": "zitadel-org-42",
+		"tenant":        "legacy",
+		"custom:tenant": "example-org-42",
 	}
-	if got := tenantFromClaims(claims, "urn:zitadel:iam:org:id"); got != "zitadel-org-42" {
+	if got := tenantFromClaims(claims, "custom:tenant"); got != "example-org-42" {
 		t.Fatalf("tenantFromClaims() = %q", got)
 	}
 	if got := tenantFromClaims(claims, ""); got != "legacy" {
@@ -28,19 +28,19 @@ func TestTenantClaimIsConfigurableForZitadel(t *testing.T) {
 
 func TestTenantFallsBackToTheUniqueRegistryRoleOrganization(t *testing.T) {
 	claims := jwt.MapClaims{
-		"urn:zitadel:iam:org:project:386930054896026901:roles": map[string]interface{}{
+		"cognito:groups": map[string]interface{}{
 			"registry.reader":    map[string]interface{}{"customer-org": "acme.example"},
 			"registry.publisher": map[string]interface{}{"customer-org": "acme.example"},
 		},
 	}
-	got := tenantFromRoleClaim(claims["urn:zitadel:iam:org:project:386930054896026901:roles"])
+	got := tenantFromRoleClaim(claims["cognito:groups"])
 	if got != "customer-org" {
 		t.Fatalf("tenant from role claim = %q, want customer-org", got)
 	}
-	claims["urn:zitadel:iam:org:project:386930054896026901:roles"] = map[string]interface{}{
+	claims["cognito:groups"] = map[string]interface{}{
 		"registry.reader": map[string]interface{}{"org-a": "a.example", "org-b": "b.example"},
 	}
-	if got := tenantFromRoleClaim(claims["urn:zitadel:iam:org:project:386930054896026901:roles"]); got != "" {
+	if got := tenantFromRoleClaim(claims["cognito:groups"]); got != "" {
 		t.Fatalf("ambiguous role organizations selected %q", got)
 	}
 }
@@ -216,9 +216,9 @@ func TestPublisherMetadataRestrictsNamespaceKindAndDelete(t *testing.T) {
 	}
 }
 
-func TestZitadelMetadataClaimsDecodeRegistryRestrictions(t *testing.T) {
+func TestCognitoMetadataClaimsDecodeRegistryRestrictions(t *testing.T) {
 	claims := jwt.MapClaims{
-		"urn:zitadel:iam:user:metadata": map[string]any{
+		"registry_metadata": map[string]any{
 			"registry_namespaces": "WyJhZ2VudHMtdGVhbSJd",
 			"registry_kinds":      "WyJBZ2VudCIsIlRvb2wiXQ==",
 		},
@@ -280,7 +280,7 @@ func TestTrustedHeaderRequiresTrustedProxy(t *testing.T) {
 	}
 }
 
-func TestHumanAdminRequiresAllowlistedEmailAndZitadelRole(t *testing.T) {
+func TestHumanAdminRequiresAllowlistedEmailAndCognitoRole(t *testing.T) {
 	a, err := New(config.Config{
 		AuthMode:     "trusted-header",
 		TrustedProxy: true,
@@ -305,7 +305,7 @@ func TestHumanAdminRequiresAllowlistedEmailAndZitadelRole(t *testing.T) {
 			if reqErr != nil {
 				t.Fatalf("request: %v", reqErr)
 			}
-			req.Header.Set("X-Forwarded-User", "zitadel-user")
+			req.Header.Set("X-Forwarded-User", "google-user")
 			req.Header.Set("X-Forwarded-Email", tc.email)
 			req.Header.Set("X-Forwarded-Groups", tc.groups)
 
@@ -372,7 +372,7 @@ func TestHumanAdminPolicyDoesNotReplaceTenantDeployKeys(t *testing.T) {
 	}
 }
 
-func TestZitadelProjectRoleClaimUsesRoleNames(t *testing.T) {
+func TestCognitoProjectRoleClaimUsesRoleNames(t *testing.T) {
 	claim := map[string]interface{}{
 		"agentregistry.admin": map[string]interface{}{"org-id": "tesserix"},
 		"agentregistry.read":  map[string]interface{}{"org-id": "tesserix"},
@@ -528,11 +528,11 @@ func TestInvalidDedicatedDeployKeyDelegatesToConfiguredAuthenticator(t *testing.
 		t.Fatalf("request: %v", err)
 	}
 	req.Header.Set(DeployKeyHeader, "invalid-key")
-	req.Header.Set("X-Forwarded-User", "zitadel-user")
+	req.Header.Set("X-Forwarded-User", "google-user")
 	req.Header.Set("X-Forwarded-Tenant", "kora")
 
 	id := a.Identify(req)
-	if id.Subject != "zitadel-user" || id.TenantID != "kora" {
+	if id.Subject != "google-user" || id.TenantID != "kora" {
 		t.Fatalf("invalid dedicated deploy key must delegate, got %#v", id)
 	}
 }

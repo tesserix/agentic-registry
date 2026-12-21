@@ -445,7 +445,7 @@ func TestBuildRoutes_PerServerAuthorizationPolicy(t *testing.T) {
 	routes, err := BuildRoutes(servers, Options{
 		Namespace:          "agentgateway-system",
 		RequireServerScope: true,
-		ScopeClaim:         "urn:zitadel:iam:org:project:1:roles",
+		ScopeClaim:         "cognito:groups",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -473,13 +473,13 @@ func TestBuildRoutes_PerServerAuthorizationPolicy(t *testing.T) {
 		t.Errorf("action: got %v", authz["action"])
 	}
 	exprs := authz["policy"].(map[string]interface{})["matchExpressions"].([]interface{})
-	want := `"mcp:homechef:homechef-mcp" in jwt["urn:zitadel:iam:org:project:1:roles"]`
+	want := `"mcp:homechef:homechef-mcp" in jwt["cognito:groups"]`
 	if exprs[0] != want {
 		t.Errorf("scope expression:\n got %v\nwant %s", exprs[0], want)
 	}
 }
 
-// The scope grant has to exist in Zitadel before enforcement, so policy
+// The scope grant has to exist in Cognito before enforcement, so policy
 // rendering is opt-in and off by default.
 func TestBuildRoutes_NoPolicyUnlessScopeRequired(t *testing.T) {
 	routes, err := BuildRoutes([]v1alpha1.Object{

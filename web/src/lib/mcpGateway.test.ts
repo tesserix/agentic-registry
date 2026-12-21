@@ -85,8 +85,8 @@ describe("MCP gateway presentation", () => {
   it("documents short-lived OAuth tokens without embedding credentials", () => {
     const command = tokenRequestCommand();
 
-    expect(command).toContain("https://auth.tesserix.app/oauth/v2/token");
-    expect(command).toContain("387190457387450503:aud");
+    expect(command).toContain("https://tesserix-platform-agents.auth.ap-south-1.amazoncognito.com/oauth2/token");
+    expect(command).toContain("TESSERIX_MCP_SCOPE");
     expect(command).toContain("TESSERIX_MCP_CLIENT_SECRET");
     expect(command).not.toContain("client_secret=");
   });
@@ -94,7 +94,7 @@ describe("MCP gateway presentation", () => {
   it("maps the verified OAuth session to an administrator profile", () => {
     expect(
       profileFromUserInfo({
-        user: "zitadel-user-id",
+        user: "google-user-id",
         email: "samyak.rout@gmail.com",
         preferredUsername: "Samyak Rout",
       }),
@@ -110,7 +110,7 @@ describe("MCP gateway presentation", () => {
     const request = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify({
-          user: "zitadel-user-id",
+          user: "google-user-id",
           email: "mahesh.sangawar@gmail.com",
         }),
         { status: 200 },

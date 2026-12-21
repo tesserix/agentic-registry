@@ -31,7 +31,7 @@ func agentgatewayRequest(t *testing.T, srv http.Handler, method, path, email, bo
 		req.Header.Set("Content-Type", "application/json")
 	}
 	if email != "" {
-		req.Header.Set("X-Forwarded-User", "zitadel-user")
+		req.Header.Set("X-Forwarded-User", "google-user")
 		req.Header.Set("X-Forwarded-Email", email)
 		req.Header.Set("X-Forwarded-Groups", "agentgateway.models")
 	}

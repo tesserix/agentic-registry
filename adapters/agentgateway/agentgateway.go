@@ -39,9 +39,8 @@ const (
 	tenantLabel = "mcp.tesserix.app/tenant"
 
 	defaultTenant = "default"
-	// defaultScopeClaim is Zitadel's project-agnostic roles claim. Deployments
-	// that pin the audience use the project-scoped claim instead.
-	defaultScopeClaim = "urn:zitadel:iam:org:project:roles"
+	// The pool maps approved groups into this claim.
+	defaultScopeClaim = "cognito:groups"
 )
 
 // Options controls where the rendered routes attach.

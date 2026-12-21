@@ -198,7 +198,7 @@ export default function MCPGatewayShell({ children }: Props) {
                     {profile?.displayName || "Signed-in user"}
                   </span>
                   <span className="block truncate text-[11px] text-[var(--ink-muted)]">
-                    {profile?.email || "Verified by Zitadel"}
+                    {profile?.email || "Verified by Cognito"}
                   </span>
                 </span>
               </div>
@@ -211,7 +211,7 @@ export default function MCPGatewayShell({ children }: Props) {
                 </span>
               </div>
               <p className="mt-3 text-[10px] leading-4 text-[var(--ink-muted)]">
-                Session identity is verified by Zitadel and protected by the gateway allowlist.
+                Session identity is verified by Cognito and protected by the gateway allowlist.
               </p>
             </div>
           </details>
